@@ -2,6 +2,10 @@ Box Android Preview SDK
 ==============
 This SDK enables you to support previewing Box files within your application.
 
+Post-Quantum TLS
+--------------
+This SDK won't be updated for post-quantum key exchange. Box servers support the hybrid `X25519MLKEM768` key exchange group, but Android's built-in TLS provider doesn't offer it, so connections from this SDK fall back to classical key exchange and keep working. If your app needs `X25519MLKEM768`, install a [Conscrypt](https://github.com/google/conscrypt) release that prefers `X25519MLKEM768` as your app's top security provider, or set the TLS named groups yourself.
+
 Types of files supported:
 - images
 - PDFs
